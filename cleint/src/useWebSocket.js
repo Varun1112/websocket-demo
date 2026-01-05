@@ -34,13 +34,10 @@ import { useEffect, useState, useRef } from 'react'
                 setError(info)
                 setStatus('disconnected')
             }
-
-            return socket
         }
 
         useEffect(() => {
             if (!url) return
-            const socket = createSocket()
             return () => {
                 if (ws.current) {
                     ws.current.onopen = null
